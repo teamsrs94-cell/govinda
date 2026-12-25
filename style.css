@@ -1,0 +1,40 @@
+* { box-sizing: border-box; margin: 0; }
+body { font-family: system-ui, sans-serif; background: #eef1f5; color: #222; height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 8px 14px; background: #fff; border-bottom: 1px solid #d5dae1; }
+h1 { font-size: 20px; }
+h2 { font-size: 13px; margin: 12px 0 6px; }
+button, .upload { font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid #c3c9d1; border-radius: 6px; background: #fff; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: #1565c0; border-color: #1565c0; color: #fff; }
+button.on { outline: 3px solid #1565c0; outline-offset: -1px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+main { flex: 1; display: flex; min-height: 0; }
+aside { width: 210px; padding: 0 10px 12px; background: #fff; overflow-y: auto; flex-shrink: 0; }
+.grid { display: grid; gap: 5px; }
+.two { grid-template-columns: 1fr 1fr; }
+.four { grid-template-columns: repeat(4, 1fr); }
+.swatch { aspect-ratio: 1; padding: 0; }
+.size { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; }
+.size i { display: block; border-radius: 50%; background: #222; }
+.size span { height: 26px; display: flex; align-items: center; }
+.row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-top: 8px; }
+#pens { display: flex; gap: 3px; flex-wrap: wrap; }
+.pen { width: 28px; height: 76px; padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; }
+.pen b { width: 0; height: 0; border: 6px solid transparent; border-top: 0; border-bottom: 16px solid var(--c); }
+.pen i { width: 16px; flex: 1; background: var(--c); border: 1px solid #0003; border-radius: 2px 2px 6px 6px; }
+.pen.on { background: #dbe9fa; border-radius: 6px; outline: 2px solid #1565c0; }
+.thumb { padding: 2px; }
+.thumb canvas { width: 100%; display: block; border-radius: 3px; }
+.upload { display: block; text-align: center; margin-top: 8px; }
+.upload input { position: absolute; opacity: 0; width: 1px; }
+.page { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 14px; container-type: size; }
+#paper { position: relative; width: min(100cqw, 150cqh); aspect-ratio: 3 / 2; background: #fff; box-shadow: 0 2px 12px #0002; }
+#paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#live { touch-action: none; cursor: crosshair; }
+@media (max-width: 800px) {
+  body { height: auto; }
+  main { flex-direction: column; }
+  aside { width: 100%; }
+  .page { order: -1; container-type: normal; padding: 8px; }
+  #paper { width: 100%; }
+}

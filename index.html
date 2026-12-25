@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Drawing Book</h1>
+  <div class="actions">
+    <button id="undo" title="Ctrl+Z">Undo</button>
+    <button id="redo" title="Ctrl+Y">Redo</button>
+    <button id="clear">New page</button>
+    <button id="save" class="primary">Save picture</button>
+  </div>
+</header>
+<main>
+  <aside class="left">
+    <h2>Tools</h2>
+    <div id="tools" class="grid two"></div>
+    <h2>Brush number</h2>
+    <div id="sizes" class="grid two"></div>
+  </aside>
+
+  <section class="page">
+    <div id="paper">
+      <canvas id="bg" width="1200" height="800"></canvas>
+      <canvas id="draw" width="1200" height="800"></canvas>
+      <canvas id="live" width="1200" height="800" aria-label="Drawing page"></canvas>
+    </div>
+  </section>
+
+  <aside class="right">
+    <h2>Colour boxes</h2>
+    <div id="colours" class="grid four"></div>
+    <label class="row">Any colour <input type="color" id="picker" value="#000000"></label>
+    <h2>Sketch pens</h2>
+    <div id="pens"></div>
+    <h2>Background pictures</h2>
+    <div id="backgrounds" class="grid two"></div>
+    <label class="upload">Use my own photo<input type="file" id="upload" accept="image/*"></label>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
