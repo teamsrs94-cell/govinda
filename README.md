@@ -13,3 +13,7 @@ Open `index.html` in Chrome, Edge, Firefox or Safari.
 - Undo, redo, new page, save as PNG
 
 The drawing is not stored automatically. Press **Save picture** before closing.
+
+## Android phone
+
+Put all the files in one folder on an https website. Open the link in Chrome, then choose menu, **Add to Home screen** or **Install app**. After the first visit it also opens without internet.

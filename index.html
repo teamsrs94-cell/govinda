@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drawing Book</title>
+<meta name="theme-color" content="#1565c0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,13 +20,6 @@
   </div>
 </header>
 <main>
-  <aside class="left">
-    <h2>Tools</h2>
-    <div id="tools" class="grid two"></div>
-    <h2>Brush number</h2>
-    <div id="sizes" class="grid two"></div>
-  </aside>
-
   <section class="page">
     <div id="paper">
       <canvas id="bg" width="1200" height="800"></canvas>
@@ -31,6 +27,13 @@
       <canvas id="live" width="1200" height="800" aria-label="Drawing page"></canvas>
     </div>
   </section>
+  <div class="controls">
+  <aside class="left">
+    <h2>Tools</h2>
+    <div id="tools" class="grid two"></div>
+    <h2>Brush number</h2>
+    <div id="sizes" class="grid two"></div>
+  </aside>
 
   <aside class="right">
     <h2>Colour boxes</h2>
@@ -42,6 +45,7 @@
     <div id="backgrounds" class="grid two"></div>
     <label class="upload">Use my own photo<input type="file" id="upload" accept="image/*"></label>
   </aside>
+  </div>
 </main>
 <script src="app.js"></script>
 </body>

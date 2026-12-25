@@ -350,3 +350,8 @@ window.addEventListener('beforeunload', (e) => {
   if (undoStack.length) e.preventDefault();
 });
 refreshButtons();
+
+/* Lets the phone install it and open it without internet (needs https) */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js');
+}

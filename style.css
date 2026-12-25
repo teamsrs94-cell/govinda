@@ -9,6 +9,8 @@ button.primary { background: #1565c0; border-color: #1565c0; color: #fff; }
 button.on { outline: 3px solid #1565c0; outline-offset: -1px; }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; }
 main { flex: 1; display: flex; min-height: 0; }
+.controls { display: contents; }
+.left { order: -1; }
 aside { width: 210px; padding: 0 10px 12px; background: #fff; overflow-y: auto; flex-shrink: 0; }
 .grid { display: grid; gap: 5px; }
 .two { grid-template-columns: 1fr 1fr; }
@@ -34,7 +36,39 @@ aside { width: 210px; padding: 0 10px 12px; background: #fff; overflow-y: auto; 
 @media (max-width: 800px) {
   body { height: auto; }
   main { flex-direction: column; }
+  .controls { display: block; }
   aside { width: 100%; }
   .page { order: -1; container-type: normal; padding: 8px; }
   #paper { width: 100%; }
+}
+
+/* Phone held upright: page stays on top, controls scroll below it */
+@media (max-width: 800px) and (orientation: portrait) {
+  body { height: 100vh; height: 100dvh; overflow: hidden; }
+  header { padding: 6px 8px; }
+  h1 { font-size: 16px; }
+  .page { order: 0; flex: none; }
+  main { overflow: hidden; }
+  .controls { flex: 1; min-height: 0; overflow-y: auto; }
+  aside { overflow: visible; }
+  #tools, #sizes { grid-template-columns: repeat(4, 1fr); }
+  #colours { grid-template-columns: repeat(8, 1fr); }
+  #backgrounds { grid-template-columns: repeat(3, 1fr); }
+  button, .upload { min-height: 40px; }
+  .swatch { min-height: 0; }
+}
+
+/* Phone held sideways */
+@media (max-height: 500px) and (orientation: landscape) {
+  body { height: 100vh; height: 100dvh; }
+  header { padding: 3px 8px; }
+  h1 { font-size: 15px; }
+  main { flex-direction: row; }
+  .controls { display: contents; }
+  aside { width: 160px; padding: 0 6px 8px; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .left button { padding: 6px 2px; }
+  .left { order: -1; }
+  .page { order: 0; padding: 6px; container-type: size; }
+  #paper { width: min(100cqw, 150cqh); }
 }
